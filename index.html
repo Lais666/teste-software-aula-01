@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 01 — Teste de Software: por que testar?</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
+<link rel="stylesheet" href="deck/devcode.css">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; }
   .slide > p, .slide > h1, .slide > figure { margin:0; }
@@ -46,20 +47,40 @@
   #numeros .fonte { left:96px; top:776px; font:500 18px/1 var(--mono); color:var(--cinza); }
 
   /* caça bug */
-  #cacabug .code { left:96px; top:300px; width:900px; font-size:27px; line-height:1.55; padding:28px 32px; }
-  #cacabug .code .ln { display:block; cursor:pointer; border-radius:8px; padding:0 10px; transition:.2s; }
-  #cacabug .code .ln:hover { background:rgba(10,138,148,.12); }
-  #cacabug .code .ln.achou { background:rgba(215,20,29,.16); outline:2px solid var(--acento); }
-  #cacabug .code .ln.errou { animation:treme .35s; }
-  #cacabug .painel { left:1040px; top:290px; width:464px; }
-  #cacabug .painel .cont { font:400 120px/1 var(--tit); color:var(--acento); }
-  #cacabug .painel p { font-size:24px; }
-  #cacabug .painel .dica { margin-top:16px; font:500 22px/1.4 var(--txt); color:var(--acento2); min-height:90px; }
+  #cacabug .app { left:96px; top:262px; width:860px; background:#fff; border:1px solid var(--linha); border-radius:16px; box-shadow:var(--sombra); overflow:hidden; }
+  #cacabug .app .barra { display:flex; align-items:center; gap:10px; padding:14px 22px; border-bottom:3px solid #C8102E; font:800 24px/1 var(--txt); }
+  #cacabug .app .barra b { color:#C8102E; } #cacabug .app .barra small { margin-left:auto; font:700 14px/1 var(--mono); background:var(--tinta); color:#fff; padding:6px 10px; border-radius:14px; }
+  #cacabug .app .corpo { padding:22px 26px; }
+  #cacabug .app .regra { font:500 20px/1.3 var(--txt); color:var(--cinza); margin:0 0 14px; }
+  #cacabug .app .notas { display:grid; grid-template-columns:repeat(3,1fr) 190px; gap:14px; align-items:end; }
+  #cacabug .app label { display:block; font:700 18px/1 var(--txt); margin-bottom:8px; }
+  #cacabug .app input { width:100%; font:600 30px/1 var(--txt); padding:12px 14px; border:2px solid var(--linha); border-radius:10px; }
+  #cacabug .app input:focus { outline:3px solid var(--acento2); border-color:var(--acento2); }
+  #cacabug .app button { font:700 22px/1 var(--txt); padding:18px; border:0; border-radius:10px; background:#C8102E; color:#fff; cursor:pointer; }
+  #cacabug .app .saida { margin-top:18px; min-height:96px; display:flex; align-items:center; gap:20px; }
+  #cacabug .app .saida .m { font:400 64px/1 var(--tit); }
+  #cacabug .app .saida .sit { font:700 26px/1 var(--txt); padding:10px 18px; border-radius:24px; background:#eee; }
+  #cacabug .app .saida .sit.aprovado { background:#e3f4ea; color:#1f7a4a; } #cacabug .app .saida .sit.reprovado { background:#fde8ea; color:#C8102E; }
+  #cacabug .painel { left:1000px; top:262px; width:436px; padding:24px 28px; gap:10px; }
+  #cacabug .painel .cont { font:400 96px/1 var(--tit); color:var(--acento); }
+  #cacabug .painel ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  #cacabug .painel li { font:600 20px/1.3 var(--txt); color:var(--cinza); padding:8px 12px; border-radius:10px; background:#f3f3ee; }
+  #cacabug .painel li.ok { background:#e6f6ec; color:#1f7a4a; }
+  #cacabug .painel li.ok::before { content:"🐞 "; }
+  #cacabug .dica { left:96px; top:690px; width:860px; font:500 22px/1.4 var(--txt); color:var(--acento2); }
+
+  /* devcode */
+  #devcode .dcbox { left:96px; top:258px; width:1000px; height:470px; }
+  #devcode .lado { left:1130px; top:262px; width:306px; display:flex; flex-direction:column; gap:12px; }
+  #devcode .lado .btn2 { font:700 21px/1 var(--txt); padding:16px; border-radius:12px; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #devcode .lado .btn2.run { background:var(--acento2); border-color:var(--acento2); color:#fff; }
+  #devcode .lado p { margin:0; font:500 20px/1.4 var(--txt); color:var(--tinta2); }
+  #devcode .rodape { left:96px; top:752px; width:1380px; font:500 22px/1.35 var(--txt); color:var(--tinta2); }
   @keyframes treme { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
 
   /* roteiro */
   #roteiro .lista { left:96px; top:290px; width:760px; }
-  #roteiro .lista li { font-size:34px; }
+  #roteiro .lista li { font-size:30px; padding:14px 0 14px 34px; }
   #roteiro .foto { left:920px; top:290px; width:584px; height:500px; }
 
   /* definicao */
@@ -172,7 +193,7 @@
     <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 01</div>
     <h1 class="mega"><span class="en" style="--d:200" data-scr>POR QUE</span><span class="en destaque" style="--d:380">TESTAR?</span></h1>
     <p class="sub en" style="--d:600">Definição, erro × defeito × falha e os tipos de teste funcionais e não funcionais.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; pytest --aula=01 --modo=detetive</div>
+    <div class="term en term-cursor" style="--d:800">● Gravar · DEV CODE · modo detetive</div>
   </section>
 
   <!-- 2 GANCHO -->
@@ -206,13 +227,27 @@
 
   <!-- 5 CAÇA AO BUG -->
   <section class="slide" id="cacabug" data-nome="Caça ao bug">
-    <header class="cab"><span class="cod">// desafio relâmpago</span><h2 class="tit enx">Caça ao bug! Clique na linha errada</h2></header>
-<pre class="code en" style="--d:200"><span class="ln"><span class="c"># Média do aluno: aprovado se média &gt;= 6</span></span><span class="ln"><span class="k">def</span> <span class="f">calcular_media</span>(n1, n2, n3):</span><span class="ln" data-bug="Precedência! Só n3 é dividido por 3. Faltam parênteses: (n1 + n2 + n3) / 3">    media = n1 + n2 + n3 / <span class="n">3</span></span><span class="ln">    <span class="k">return</span> media</span><span class="ln"> </span><span class="ln"><span class="k">def</span> <span class="f">situacao</span>(media):</span><span class="ln" data-bug="Regra diz &gt;= 6. Com &gt; 6, quem tirou exatamente 6 é reprovado.">    <span class="k">if</span> media &gt; <span class="n">6</span>:</span><span class="ln">        <span class="k">return</span> <span class="s">"Aprovado"</span></span><span class="ln" data-bug="Não trata nota inválida: média negativa ou acima de 10 passa sem erro.">    <span class="k">return</span> <span class="s">"Reprovado"</span></span></pre>
-    <div class="painel card canto en" style="--d:400">
-      <div class="cont"><span id="bugsAchados">0</span>/3</div>
-      <p>bugs encontrados</p>
-      <div class="dica" id="dicaBug">Leia o requisito no comentário. Onde o código não faz o que promete?</div>
+    <header class="cab"><span class="cod">// desafio relâmpago · Escola Nota10</span><h2 class="tit enx">Caça ao bug: teste a calculadora!</h2></header>
+    <div class="app en" style="--d:200">
+      <div class="barra">Escola <b>Nota10</b><small>versão bugado</small></div>
+      <div class="corpo">
+        <p class="regra">Requisito: notas de 0 a 10 · média das 3 notas · aprovado com média 6 ou mais · resposta rápida.</p>
+        <div class="notas">
+          <div><label>Nota 1</label><input id="cb1" inputmode="decimal" value="6"></div>
+          <div><label>Nota 2</label><input id="cb2" inputmode="decimal" value="6"></div>
+          <div><label>Nota 3</label><input id="cb3" inputmode="decimal" value="6"></div>
+          <button id="cbCalc">Calcular</button>
+        </div>
+        <div class="saida"><span class="m" id="cbMedia">—</span><span class="sit" id="cbSit"></span></div>
+      </div>
     </div>
+    <div class="painel card canto en" style="--d:400">
+      <div class="cont"><span id="bugsAchados">0</span>/4</div>
+      <ul id="cbLista">
+        <li data-b="media">Bug 1 · ???</li><li data-b="faixa">Bug 2 · ???</li><li data-b="regra">Bug 3 · ???</li><li data-b="lento">Bug 4 · ??? (não funcional)</li>
+      </ul>
+    </div>
+    <p class="dica" id="dicaBug">Digite notas, clique em Calcular e compare com o requisito. Tente valores comuns, valores na fronteira e valores absurdos.</p>
   </section>
 
   <!-- 6 ROTEIRO -->
@@ -224,6 +259,7 @@
       <li data-s="3">Verificação × validação</li>
       <li data-s="4">Os 7 princípios do teste</li>
       <li data-s="5">Testes funcionais × não funcionais</li>
+      <li data-s="6">Nossa ferramenta: <b>DEV CODE</b></li>
     </ul>
     <figure class="foto zoom" style="--d:300; margin:0"><img src="img/detetive.png" alt="" class="img-fallback"><span class="tag">modo detetive: ON</span></figure>
   </section>
@@ -381,9 +417,22 @@
       {"p":"“O sistema deve gerar boleto em PDF.” Que tipo de requisito?","o":["Funcional","Não funcional","Nenhum","De recuperação"],"c":0,"e":"Descreve o que o sistema faz: funcional."},
       {"p":"“A página deve carregar em até 2 segundos.” Que característica da ISO 25010?","o":["Adequação funcional","Eficiência de desempenho","Manutenibilidade","Compatibilidade"],"c":1,"e":"Tempo de resposta = eficiência de desempenho (não funcional)."},
       {"p":"Segundo Myers, o objetivo do teste é…","o":["Provar que o software está certo","Encontrar erros","Escrever documentação","Agradar o cliente"],"c":1,"e":"Testar é executar com a intenção de encontrar erros."},
+      {"p":"No DEV CODE, o botão “● Gravar”…","o":["Grava um vídeo da tela","Abre o Edge e transforma cada ação sua no site em uma etapa do teste","Salva o projeto no GitHub","Roda os testes em paralelo"],"c":1,"e":"Como no Selenium IDE: clique, digitação e seleção viram etapas que o DEV CODE repete depois."},
       {"p":"Por que testar cedo?","o":["Porque é obrigatório por lei","Corrigir custa menos","Para ter mais testes","Para atrasar o projeto"],"c":1,"e":"Defeito encontrado nos requisitos custa uma fração do encontrado em produção."},
       {"p":"Ariane 5 explodiu porque…","o":["Faltou combustível","Código reaproveitado não foi testado no novo contexto","Hackers invadiram","O piloto errou"],"c":1,"e":"Princípio 6: teste depende do contexto — reuso sem reteste é risco."}
     ]'></div>
+  </section>
+
+  <!-- DEV CODE -->
+  <section class="slide" id="devcode" data-nome="Nossa ferramenta: DEV CODE">
+    <header class="cab"><span class="cod">// nossa ferramenta</span><h2 class="tit enx">Testes automáticos no DEV CODE</h2></header>
+    <div class="dcbox en" style="--d:200" id="dcLogin"></div>
+    <div class="lado en" style="--d:350">
+      <button class="btn2 run" id="dcRodar">▶ Executar caso</button>
+      <button class="btn2" id="dcBug">💥 E se o login quebrar?</button>
+      <p>Como no <b>Selenium IDE</b>: você <b>grava</b> o que faz no site, o DEV CODE vira cada ação numa etapa e depois <b>repete sozinho</b> no Edge, quantas vezes quiser.</p>
+    </div>
+    <p class="rodape en" style="--d:500">🧪 Tela Inicial → <b>Teste de Software</b> → informe a URL base → <b>● Gravar</b> → <b>Executar</b> → o relatório fica em <code>relatorios/</code>.</p>
   </section>
 
   <!-- 20 DESAFIO -->
@@ -391,11 +440,11 @@
     <header class="cab"><span class="cod">// prática · 90 min</span><h2 class="tit enx">Mão na massa: detetives de bugs</h2></header>
     <figure class="foto zoom" style="--d:200; margin:0"><img src="img/detetive.png" alt="" class="img-fallback"><span class="tag">em duplas</span></figure>
     <ul class="lista">
-      <li data-s="1">Escolha um app/site que você usa todo dia</li>
-      <li data-s="2">Liste <b>5 requisitos funcionais</b> e <b>5 não funcionais</b></li>
-      <li data-s="3">Teste cada um e registre: esperado × obtido</li>
-      <li data-s="4">Achou falha? Descreva os passos para reproduzir</li>
-      <li data-s="5">Apresente o “pior bug” da dupla 🏆</li>
+      <li data-s="1">Abram o site <b>Escola Nota10 · versão bugado</b></li>
+      <li data-s="2">Listem <b>5 requisitos funcionais</b> e <b>5 não funcionais</b> dele</li>
+      <li data-s="3">Explorem: esperado × obtido. Achou falha? Anote os passos</li>
+      <li data-s="4">No DEV CODE: <b>novo projeto de Teste</b>, URL base da versão <b>v1</b></li>
+      <li data-s="5"><b>● Gravem</b> o login e executem. Depois troquem a URL base para <b>bugado</b> 🏆</li>
     </ul>
   </section>
 
@@ -407,6 +456,7 @@
 
 </div>
 <script src="deck/deck.js?v=2"></script>
+<script src="deck/devcode.js"></script>
 <script>
   const ACERTO = new Audio(); // sem som externo
   function confete(n = 60) {
@@ -466,20 +516,45 @@
                              : `✋ ${votos.sim} × ${votos.nao} 🙅 — Corajosos… veja o próximo slide antes de embarcar.`;
   });
 
-  /* Caça ao bug */
-  let achados = 0;
-  document.querySelectorAll("#cacabug .ln").forEach(l => l.addEventListener("click", e => {
+  /* Caça ao bug: réplica da versão "bugado" do Escola Nota10 */
+  const BUGS = { media: "média calculada errada (falta parênteses: só a nota 3 é dividida)", faixa: "aceita nota fora de 0 a 10", regra: "média 6,0 aparece como Reprovado (usa > em vez de ≥)", lento: "demora 2 segundos para responder" };
+  const achou = new Set();
+  function marca(b) {
+    if (achou.has(b)) return; achou.add(b);
+    const li = document.querySelector(`#cbLista [data-b="${b}"]`);
+    li.classList.add("ok"); li.textContent = BUGS[b];
+    document.getElementById("bugsAchados").textContent = achou.size;
+    confete(30);
+    if (achou.size === 4) document.getElementById("dicaBug").innerHTML = "🏆 <b>4 de 4!</b> Três são funcionais (o QUE o sistema faz) e um é não funcional (COMO ele faz).";
+  }
+  document.getElementById("cbCalc").addEventListener("click", e => {
     e.stopPropagation();
-    const dica = document.getElementById("dicaBug");
-    if (l.dataset.bug) {
-      if (!l.classList.contains("achou")) { l.classList.add("achou"); achados++; confete(25); }
-      document.getElementById("bugsAchados").textContent = achados;
-      dica.innerHTML = "🐞 " + l.dataset.bug + (achados === 3 ? "<br><b>Todos encontrados! Vocês são testadores.</b>" : "");
-    } else {
-      l.classList.remove("errou"); void l.offsetWidth; l.classList.add("errou");
-      dica.textContent = "Essa linha está ok. Continue procurando!";
-    }
-  }));
+    const n = ["cb1", "cb2", "cb3"].map(id => Number(document.getElementById(id).value.replace(",", ".")));
+    const m = document.getElementById("cbMedia"), st = document.getElementById("cbSit");
+    if (n.some(Number.isNaN)) { m.textContent = "?"; st.textContent = ""; return; }
+    m.textContent = "…"; st.textContent = "Calculando"; st.className = "sit";
+    const t0 = Date.now();
+    setTimeout(() => {
+      const errada = n[0] + n[1] + n[2] / 3, certa = (n[0] + n[1] + n[2]) / 3;
+      const exib = Math.round(errada * 10) / 10;
+      m.textContent = exib.toFixed(1).replace(".", ",");
+      const sit = exib > 6 ? "Aprovado" : "Reprovado";
+      st.textContent = sit; st.className = "sit " + sit.toLowerCase();
+      if (Math.abs(errada - certa) > 1e-9) marca("media");
+      if (n.some(x => x < 0 || x > 10)) marca("faixa");
+      if (exib === 6) marca("regra");
+      if (Date.now() - t0 >= 1900) setTimeout(() => marca("lento"), 400);
+      if (!achou.has("regra") && achou.has("media")) document.getElementById("dicaBug").innerHTML = "💡 Dica para o bug 3: tente notas que façam a calculadora mostrar exatamente <b>6,0</b> (ex.: 0, 3 e 9).";
+    }, 2000);
+  });
+  document.querySelectorAll("#cacabug input").forEach(i => i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") document.getElementById("cbCalc").click(); }));
+
+  /* DEV CODE: caso de login */
+  const ETAPAS_LOGIN = [["Abrir página", "index.html", ""], ["Digitar", "id=usuario", "professor"], ["Digitar", "id=senha", "nota10"], ["Clicar", "id=entrar", ""], ["Verificar título", "", "Escola Nota10 — Alunos"]];
+  const dcEl = document.getElementById("dcLogin");
+  DC.montar(dcEl, { url: "https://lais666.github.io/tsf-site-pratica/v1/", suites: [{ nome: "Login", casos: ["Login válido", "Senha errada"] }, { nome: "Cadastro", casos: ["Cadastrar aluno"] }], caso: "Login válido", etapas: ETAPAS_LOGIN });
+  document.getElementById("dcRodar").onclick = e => { e.stopPropagation(); DC.url(dcEl, "https://lais666.github.io/tsf-site-pratica/v1/"); DC.executar(dcEl, ETAPAS_LOGIN.map(() => ({ ok: true }))).then(f => { if (!f) confete(50); }); };
+  document.getElementById("dcBug").onclick = e => { e.stopPropagation(); DC.executar(dcEl, [{ ok: true }, { ok: true }, { ok: true }, { ok: true }, { ok: false, erro: 'Título diferente. Esperado: "Escola Nota10 — Alunos"; encontrado: "Escola Nota10 — Login".' }]); };
 
   /* Jogo F/NF */
   const REQS = [
