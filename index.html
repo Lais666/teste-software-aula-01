@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 01 — Teste de Software: por que testar?</title>
+<link rel="stylesheet" href="deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; }
+  .slide > p, .slide > h1, .slide > figure { margin:0; }
+  .img-fallback { background: linear-gradient(135deg, #f7f7f3, #e4e4dc); }
+
+  /* capa */
+  #capa .bg { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  #capa .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:640px; width:640px; font:500 28px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:740px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+  .bugzinho { position:absolute; width:34px; height:34px; color:var(--acento); }
+
+  /* gancho */
+  #gancho .mega { left:96px; top:220px; width:1400px; font-size:120px; line-height:1.02; }
+  #gancho .resp { left:96px; top:640px; display:flex; gap:24px; }
+  #gancho .resp button { font:700 30px/1 var(--txt); padding:26px 44px; border-radius:18px; border:3px solid var(--tinta); background:var(--branco); cursor:pointer; transition:.25s var(--ease); }
+  #gancho .resp button:hover { transform:translateY(-4px); box-shadow:0 12px 0 var(--tinta); }
+  #gancho .placar { left:96px; top:760px; width:1400px; font:600 26px/1.3 var(--txt); color:var(--acento2); }
+
+  /* ariane */
+  #ariane .foto { left:900px; top:260px; width:604px; height:530px; }
+  #ariane .num { left:96px; top:250px; font:400 200px/1 var(--tit); color:var(--acento); }
+  #ariane .num small { font-size:70px; }
+  #ariane .t1 { left:100px; top:462px; width:740px; font:600 28px/1.3 var(--txt); }
+  #ariane .t2 { left:100px; top:560px; width:672px; padding:24px 28px; gap:10px; }
+  #ariane .t2 h3 { font-size:34px; }
+
+  /* numeros */
+  #numeros .grade3 { left:96px; top:265px; width:1408px; }
+  #numeros .card { padding:28px; gap:10px; }
+  #numeros .card h3 { font-size:32px; }
+  #numeros .card > b { display:block; font:400 88px/1 var(--tit); color:var(--acento); }
+  #numeros .card > b small { font-size:44px; margin-left:6px; }
+  #numeros .card p { font-size:22px; }
+  #numeros .fonte { left:96px; top:776px; font:500 18px/1 var(--mono); color:var(--cinza); }
+
+  /* caça bug */
+  #cacabug .code { left:96px; top:300px; width:900px; font-size:27px; line-height:1.55; padding:28px 32px; }
+  #cacabug .code .ln { display:block; cursor:pointer; border-radius:8px; padding:0 10px; transition:.2s; }
+  #cacabug .code .ln:hover { background:rgba(10,138,148,.12); }
+  #cacabug .code .ln.achou { background:rgba(215,20,29,.16); outline:2px solid var(--acento); }
+  #cacabug .code .ln.errou { animation:treme .35s; }
+  #cacabug .painel { left:1040px; top:290px; width:464px; }
+  #cacabug .painel .cont { font:400 120px/1 var(--tit); color:var(--acento); }
+  #cacabug .painel p { font-size:24px; }
+  #cacabug .painel .dica { margin-top:16px; font:500 22px/1.4 var(--txt); color:var(--acento2); min-height:90px; }
+  @keyframes treme { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+  /* roteiro */
+  #roteiro .lista { left:96px; top:290px; width:760px; }
+  #roteiro .lista li { font-size:34px; }
+  #roteiro .foto { left:920px; top:290px; width:584px; height:500px; }
+
+  /* definicao */
+  #definicao .citacao { left:96px; top:262px; width:1300px; font:600 48px/1.22 var(--txt); }
+  #definicao .citacao em { font-style:normal; color:var(--acento); }
+  #definicao .fonte { left:96px; top:396px; font:500 22px/1 var(--mono); color:var(--cinza); }
+  #definicao .grade2 { left:96px; top:450px; width:1408px; }
+
+  /* erro defeito falha */
+  #edf .fluxo3 { left:96px; top:310px; width:1408px; display:grid; grid-template-columns:1fr 70px 1fr 70px 1fr; align-items:stretch; }
+  #edf .seta { display:flex; align-items:center; justify-content:center; font:700 54px/1 var(--txt); color:var(--acento); }
+  #edf .card h3 { font-size:40px; }
+  #edf .card .quem { font:700 18px/1 var(--mono); letter-spacing:.2em; color:var(--acento2); margin-bottom:12px; display:block; }
+  #edf .ex { left:96px; top:700px; width:1380px; font:500 26px/1.4 var(--txt); }
+
+  /* quiz genérico */
+  .quizbox { left:96px; top:255px; width:1408px; }
+  .quizbox .pergunta { font:700 38px/1.2 var(--txt); margin-bottom:24px; }
+  .quizbox .ops { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .quizbox .ops button { text-align:left; font:600 25px/1.25 var(--txt); padding:18px 24px; min-height:88px; border-radius:16px; border:2px solid var(--linha); background:var(--branco); cursor:pointer; display:flex; gap:18px; align-items:center; transition:.25s var(--ease); }
+  .quizbox .ops button b { flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--tinta); color:var(--branco); font:400 28px/1 var(--tit); }
+  .quizbox .ops button:hover:not(:disabled) { border-color:var(--tinta); transform:translateY(-3px); }
+  .quizbox .ops button.certa { border-color:var(--ok, #1f9d55); background:#e6f6ec; animation:pulsa .5s; }
+  .quizbox .ops button.certa b { background:#1f9d55; }
+  .quizbox .ops button.errada { border-color:var(--acento); background:#fdeaea; animation:treme .35s; }
+  .quizbox .ops button.errada b { background:var(--acento); }
+  .quizbox .ops button:disabled { cursor:default; }
+  .quizbox .explica { margin-top:18px; font:500 24px/1.35 var(--txt); color:var(--tinta2); opacity:0; transform:translateY(10px); transition:.4s var(--ease); min-height:66px; }
+  .quizbox .explica.on { opacity:1; transform:none; }
+  .quizbox .nav { margin-top:10px; display:flex; justify-content:space-between; align-items:center; font:600 22px/1 var(--mono); color:var(--cinza); }
+  .quizbox .nav button { font:700 22px/1 var(--txt); padding:14px 24px; border-radius:12px; border:2px solid var(--tinta); background:var(--tinta); color:var(--branco); cursor:pointer; visibility:hidden; }
+  .quizbox .nav button.on { visibility:visible; }
+  .badge-quiz { position:absolute; right:96px; top:120px; font:400 34px/1 var(--tit); color:var(--branco); background:var(--acento); padding:12px 22px; border-radius:12px; transform:rotate(3deg); }
+  @keyframes pulsa { 50%{ transform:scale(1.03) } }
+  .confete { position:fixed; width:12px; height:18px; top:-20px; z-index:9999; pointer-events:none; animation:cai 1.6s linear forwards; }
+  @keyframes cai { to { transform:translateY(110vh) rotate(720deg); } }
+
+  /* V&V */
+  #vv .grade2 { left:96px; top:300px; width:1408px; }
+  #vv .card h3 { font-size:44px; }
+  #vv .card .q { font:700 30px/1.3 var(--txt); color:var(--acento); margin:10px 0; }
+  #vv .rodape { left:96px; top:730px; width:1380px; font:500 26px/1.4 var(--txt); }
+
+  /* principios */
+  #principios .grade4 { left:96px; top:270px; width:1408px; gap:18px; }
+  #principios .card { padding:22px 24px; }
+  #principios .card > b { display:block; font:400 56px/1 var(--tit); color:var(--acento); }
+  #principios .card h3 { font-size:25px; margin:8px 0 6px; }
+  #principios .card p { font-size:20px; line-height:1.35; }
+  #principios .card.escuro h3, #principios .card.escuro p { color:#F0F0EC; }
+
+  /* impacto */
+  #impacto .mega { left:96px; top:260px; font-size:150px; line-height:1; }
+  #impacto .sub { left:100px; top:640px; width:1100px; font:500 34px/1.35 var(--txt); color:var(--tinta2); }
+
+  /* tipos */
+  .tipo .foto { left:900px; top:270px; width:604px; height:520px; }
+  .tipo .def { left:96px; top:290px; width:760px; font:600 36px/1.3 var(--txt); }
+  .tipo .def em { font-style:normal; color:var(--acento); }
+  .tipo .lista { left:96px; top:480px; width:760px; }
+  .tipo .lista li { font-size:26px; padding:13px 0 13px 34px; }
+
+  /* iso 25010 */
+  #iso .chips { left:96px; top:262px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  #iso .chips .card { min-height:0; padding:16px 22px; flex-direction:row; gap:16px; align-items:center; }
+  #iso .chips .card .icw { width:48px; height:48px; }
+  #iso .chips .card .icw { margin:0; flex:none; }
+  #iso .chips .card h3 { font-size:26px; margin:0 0 4px; }
+  #iso .chips .card p { font-size:19px; margin:0; }
+  #iso .chips .card.func { outline:3px solid var(--acento2); }
+  #iso .fonte { left:96px; top:772px; font:500 18px/1 var(--mono); color:var(--cinza); }
+
+  /* classificar */
+  #classifica .zona { left:96px; top:270px; width:1408px; }
+  #classifica .req { font:700 42px/1.25 var(--txt); min-height:120px; padding:34px 40px; border-radius:20px; background:var(--branco); border:2px solid var(--linha); transition:.3s var(--ease); }
+  #classifica .req.ok { border-color:#1f9d55; background:#e6f6ec; }
+  #classifica .req.nok { border-color:var(--acento); background:#fdeaea; animation:treme .35s; }
+  #classifica .botoes { display:flex; gap:24px; margin-top:28px; }
+  #classifica .botoes button { flex:1; font:400 44px/1 var(--tit); letter-spacing:.02em; padding:30px; border-radius:18px; border:3px solid var(--tinta); cursor:pointer; background:var(--branco); transition:.2s var(--ease); }
+  #classifica .botoes button.f:hover { background:var(--acento2); color:#fff; border-color:var(--acento2); }
+  #classifica .botoes button.nf:hover { background:var(--acento); color:#fff; border-color:var(--acento); }
+  #classifica .info { margin-top:26px; display:flex; justify-content:space-between; font:600 26px/1.4 var(--txt); color:var(--tinta2); }
+  #classifica .info .pts { font:400 40px/1 var(--tit); color:var(--acento); }
+
+  /* custo */
+  #custo .barras { left:96px; top:290px; width:940px; height:500px; display:flex; align-items:flex-end; gap:40px; border-bottom:3px solid var(--tinta); }
+  #custo .barra { flex:1; background:var(--acento2); border-radius:12px 12px 0 0; position:relative; height:0; transition:height 1s var(--ease); }
+  #custo .barra:nth-child(4), #custo .barra:nth-child(5) { background:var(--acento); }
+  #custo .barra b { position:absolute; top:-58px; left:0; right:0; text-align:center; font:400 44px/1 var(--tit); }
+  #custo .barra span { position:absolute; bottom:-46px; left:-20px; right:-20px; text-align:center; font:600 21px/1.1 var(--txt); }
+  #custo .lado { left:1100px; top:290px; width:336px; }
+  #custo .lado h3 { font-size:38px; }
+
+  /* desafio */
+  #desafio .foto { left:96px; top:270px; width:620px; height:520px; }
+  #desafio .lista { left:780px; top:290px; width:724px; }
+  #desafio .lista li { font-size:26px; }
+
+  #fim h1 { left:96px; top:240px; width:1300px; font-size:130px; }
+  #fim .prox { left:100px; top:730px; font:600 30px/1.3 var(--txt); color:var(--tinta2); }
+</style>
+</head>
+<body data-titulo="Teste de Software · Aula 01" data-tema="papel">
+<div id="stage">
+
+  <!-- 1 CAPA -->
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="bg zoom img-fallback" src="img/capa.png" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// TESTE DE SOFTWARE · AULA 01</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>POR QUE</span><span class="en destaque" style="--d:380">TESTAR?</span></h1>
+    <p class="sub en" style="--d:600">Definição, erro × defeito × falha e os tipos de teste funcionais e não funcionais.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; pytest --aula=01 --modo=detetive</div>
+  </section>
+
+  <!-- 2 GANCHO -->
+  <section class="slide" id="gancho" data-nome="Pergunta">
+    <h1 class="mega"><span class="en">Você entraria num</span><br><span class="en destaque" style="--d:200">avião</span> <span class="en" style="--d:300">cujo software</span><br><span class="en" style="--d:400">nunca foi testado?</span></h1>
+    <div class="resp en" style="--d:700">
+      <button data-voto="sim">✋ Sim</button><button data-voto="nao">🙅 Não</button>
+    </div>
+    <div class="placar" id="placarVoto"></div>
+  </section>
+
+  <!-- 3 ARIANE -->
+  <section class="slide" id="ariane" data-nome="Ariane 5">
+    <header class="cab"><span class="cod">// caso real · 4 de junho de 1996</span><h2 class="tit enx">Ariane 5 explodiu</h2></header>
+    <div class="num"><span data-conta="37">0</span><small>s</small></div>
+    <p class="t1 en" style="--d:300">Foi o tempo até o foguete se autodestruir no voo inaugural.</p>
+    <div class="t2 card canto" data-s="1"><h3>A causa</h3><p>Um número de 64 bits convertido para 16 bits <b>estourou</b>. O código fora reaproveitado do Ariane 4 — e <b>nunca testado</b> com a trajetória nova.</p></div>
+    <figure class="foto zoom" style="--d:200; margin:0"><img src="img/foguete.png" alt="" class="img-fallback"><span class="tag">~US$ 370 milhões</span></figure>
+  </section>
+
+  <!-- 4 NUMEROS -->
+  <section class="slide" id="numeros" data-nome="Em números">
+    <header class="cab"><span class="cod">// o preço do bug</span><h2 class="tit enx">Bugs custam caro. Muito caro.</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><b><span data-dec="8.5">0</span><small>mi</small></b><h3>CrowdStrike · 2024</h3><p>computadores Windows travados por uma atualização com defeito. Aeroportos e hospitais pararam.</p></div>
+      <div class="card canto pop" style="--d:250"><b><span data-conta="45">0</span><small>min</small></b><h3>Knight Capital · 2012</h3><p>foi o tempo para perder <b>US$ 460 milhões</b> com um código antigo reativado por engano.</p></div>
+      <div class="card canto pop" style="--d:400"><b>US$ <span data-dec="2.41">0</span><small>tri</small></b><h3>EUA · 2022</h3><p>custo estimado da má qualidade de software em um ano (CISQ).</p></div>
+    </div>
+    <div class="fonte en" style="--d:600">Fontes: Microsoft (jul/2024) · SEC (2013) · CISQ, Cost of Poor Software Quality in the US (2022)</div>
+  </section>
+
+  <!-- 5 CAÇA AO BUG -->
+  <section class="slide" id="cacabug" data-nome="Caça ao bug">
+    <header class="cab"><span class="cod">// desafio relâmpago</span><h2 class="tit enx">Caça ao bug! Clique na linha errada</h2></header>
+<pre class="code en" style="--d:200"><span class="ln"><span class="c"># Média do aluno: aprovado se média &gt;= 6</span></span><span class="ln"><span class="k">def</span> <span class="f">calcular_media</span>(n1, n2, n3):</span><span class="ln" data-bug="Precedência! Só n3 é dividido por 3. Faltam parênteses: (n1 + n2 + n3) / 3">    media = n1 + n2 + n3 / <span class="n">3</span></span><span class="ln">    <span class="k">return</span> media</span><span class="ln"> </span><span class="ln"><span class="k">def</span> <span class="f">situacao</span>(media):</span><span class="ln" data-bug="Regra diz &gt;= 6. Com &gt; 6, quem tirou exatamente 6 é reprovado.">    <span class="k">if</span> media &gt; <span class="n">6</span>:</span><span class="ln">        <span class="k">return</span> <span class="s">"Aprovado"</span></span><span class="ln" data-bug="Não trata nota inválida: média negativa ou acima de 10 passa sem erro.">    <span class="k">return</span> <span class="s">"Reprovado"</span></span></pre>
+    <div class="painel card canto en" style="--d:400">
+      <div class="cont"><span id="bugsAchados">0</span>/3</div>
+      <p>bugs encontrados</p>
+      <div class="dica" id="dicaBug">Leia o requisito no comentário. Onde o código não faz o que promete?</div>
+    </div>
+  </section>
+
+  <!-- 6 ROTEIRO -->
+  <section class="slide" id="roteiro" data-nome="Roteiro">
+    <header class="cab"><span class="cod">// hoje</span><h2 class="tit enx">O que vamos ver</h2></header>
+    <ul class="lista">
+      <li data-s="1">O que é testar (de verdade)</li>
+      <li data-s="2">Erro, defeito e falha</li>
+      <li data-s="3">Verificação × validação</li>
+      <li data-s="4">Os 7 princípios do teste</li>
+      <li data-s="5">Testes funcionais × não funcionais</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/detetive.png" alt="" class="img-fallback"><span class="tag">modo detetive: ON</span></figure>
+  </section>
+
+  <!-- 7 DEFINICAO -->
+  <section class="slide" id="definicao" data-nome="Definição">
+    <header class="cab"><span class="cod">// 1.1 · definição</span><h2 class="tit enx">O que é testar?</h2></header>
+    <p class="citacao en" style="--d:200">“Testar é executar um programa com a <em>intenção de encontrar erros</em>.”</p>
+    <div class="fonte en" style="--d:400">— Glenford Myers, The Art of Software Testing (1979)</div>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><div class="icw" data-ic="olho"></div><h3>Visão ISTQB</h3><p>Conjunto de atividades para <b>descobrir defeitos</b> e <b>avaliar a qualidade</b> do software — não só executar, também revisar requisitos e código.</p></div>
+      <div class="card canto" data-s="2"><div class="icw" data-ic="alvo"></div><h3>Lembre</h3><p>Teste <b>mostra a presença</b> de defeitos, nunca prova que eles não existem. Reduz risco; não zera.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 ERRO DEFEITO FALHA -->
+  <section class="slide" id="edf" data-nome="Erro → Defeito → Falha">
+    <header class="cab"><span class="cod">// vocabulário</span><h2 class="tit enx">Erro → defeito → falha</h2></header>
+    <div class="fluxo3">
+      <div class="card canto" data-s="1"><span class="quem">PESSOA</span><div class="icw" data-ic="pessoas"></div><h3>Erro</h3><p>O engano humano. O dev entendeu errado a regra.</p></div>
+      <div class="seta" data-s="2">→</div>
+      <div class="card canto" data-s="2"><span class="quem">CÓDIGO</span><div class="icw" data-ic="codigo"></div><h3>Defeito (bug)</h3><p>O erro vira algo errado no artefato: <code>media &gt; 6</code>.</p></div>
+      <div class="seta" data-s="3">→</div>
+      <div class="card canto" data-s="3"><span class="quem">EXECUÇÃO</span><div class="icw" data-ic="raio"></div><h3>Falha</h3><p>O sistema se comporta errado: o aluno com 6 é reprovado.</p></div>
+    </div>
+    <p class="ex" data-s="4">💡 Um defeito pode ficar <b>dormindo</b> anos sem causar falha — até alguém executar aquele caminho.</p>
+  </section>
+
+  <!-- 9 QUIZ 1 -->
+  <section class="slide" id="quiz1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 1</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <span class="badge-quiz pop">QUIZ</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"O app do banco fecha sozinho ao clicar em “Pix”. Isso é…","o":["Um erro","Um defeito","Uma falha","Um requisito"],"c":2,"e":"Falha é o comportamento errado observado durante a execução."},
+      {"p":"O dev escreveu “&lt;” no lugar de “&lt;=”. Essa linha errada é…","o":["Um defeito","Uma falha","Um teste","Uma validação"],"c":0,"e":"Defeito (bug) é a imperfeição no código, causada por um erro humano."},
+      {"p":"O analista entendeu errado a regra de desconto. Isso foi…","o":["Uma falha","Um erro (engano)","Um teste de regressão","Uma métrica"],"c":1,"e":"Erro é a ação humana que produz o defeito."}
+    ]'></div>
+  </section>
+
+  <!-- 10 V&V -->
+  <section class="slide" id="vv" data-nome="Verificação × Validação">
+    <header class="cab"><span class="cod">// V&amp;V</span><h2 class="tit enx">Verificação × validação</h2></header>
+    <div class="grade2">
+      <div class="card canto enx" style="--d:200"><div class="icw" data-ic="selo"></div><h3>Verificação</h3><p class="q">“Estamos construindo o produto <u>corretamente</u>?”</p><p>Confere se o software atende à <b>especificação</b>: revisões, inspeções, testes contra requisitos.</p></div>
+      <div class="card canto enr" style="--d:350"><div class="icw" data-ic="pessoas"></div><h3>Validação</h3><p class="q">“Estamos construindo o <u>produto certo</u>?”</p><p>Confere se atende à <b>necessidade real do usuário</b>: protótipos, teste de aceitação, beta.</p></div>
+    </div>
+    <p class="rodape" data-s="1">✅ Dá para passar na verificação e falhar na validação: fazer perfeitamente… a coisa errada.</p>
+  </section>
+
+  <!-- 11 PRINCIPIOS -->
+  <section class="slide" id="principios" data-nome="7 princípios">
+    <header class="cab"><span class="cod">// ISTQB CTFL 4.0</span><h2 class="tit enx">Os 7 princípios do teste</h2></header>
+    <div class="grade4">
+      <div class="card canto" data-s="1"><b>1</b><h3>Mostra presença</h3><p>Teste revela defeitos, não prova ausência.</p></div>
+      <div class="card canto" data-s="2"><b>2</b><h3>Exaustivo é impossível</h3><p>Priorize por risco e técnica.</p></div>
+      <div class="card canto" data-s="3"><b>3</b><h3>Teste cedo</h3><p>Quanto antes, mais barato corrigir.</p></div>
+      <div class="card canto" data-s="4"><b>4</b><h3>Defeitos se agrupam</h3><p>Poucos módulos concentram a maioria.</p></div>
+      <div class="card canto" data-s="5"><b>5</b><h3>Testes se desgastam</h3><p>Repetir os mesmos testes deixa de achar bugs.</p></div>
+      <div class="card canto" data-s="6"><b>6</b><h3>Depende do contexto</h3><p>App de jogo ≠ app de hospital.</p></div>
+      <div class="card canto" data-s="7"><b>7</b><h3>Falácia da ausência</h3><p>Sem bugs, mas inútil, ainda é fracasso.</p></div>
+      <div class="card canto escuro" data-s="7"><div class="icw" data-ic="lampada"></div><h3>Pegadinha</h3><p>“Testei tudo” é sempre mentira.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 QUIZ 2 -->
+  <section class="slide" id="quiz2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 2</span><h2 class="tit enx">Qual princípio é esse?</h2></header>
+    <span class="badge-quiz pop">QUIZ</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"A equipe roda a mesma suíte há 2 anos e ela não acha mais nada. Que princípio explica?","o":["Testes se desgastam (paradoxo do pesticida)","Teste cedo","Exaustivo é impossível","Depende do contexto"],"c":0,"e":"Os testes precisam ser revisados e renovados para continuar encontrando defeitos."},
+      {"p":"80% dos bugs estão no módulo de pagamento. Isso ilustra…","o":["Falácia da ausência de erros","Defeitos se agrupam","Teste mostra presença","Teste cedo"],"c":1,"e":"Agrupamento de defeitos: concentre esforço onde eles costumam aparecer."},
+      {"p":"Um campo aceita textos de até 255 caracteres. Testar todas as combinações é…","o":["Obrigatório","Fácil com automação","Impossível: priorize com técnicas","Papel do cliente"],"c":2,"e":"Teste exaustivo é impossível; usamos partições, valores-limite e risco."},
+      {"p":"Verificar se o app atende de fato à necessidade do usuário é…","o":["Verificação","Depuração","Validação","Compilação"],"c":2,"e":"Validação: construímos o produto certo?"}
+    ]'></div>
+  </section>
+
+  <!-- 13 IMPACTO -->
+  <section class="slide" id="impacto" data-nome="Funciona basta?">
+    <h1 class="mega"><span class="en">“Funciona”</span><br><span class="en destaque" style="--d:200">é suficiente?</span></h1>
+    <p class="sub en" style="--d:500">O app calcula a média certinho… mas demora 40 segundos para abrir e vaza a senha dos alunos. 🤔</p>
+  </section>
+
+  <!-- 14 FUNCIONAL -->
+  <section class="slide tipo" id="funcional" data-nome="Funcional">
+    <header class="cab"><span class="cod">// 1.2.1 · tipos</span><h2 class="tit enx">Teste funcional</h2></header>
+    <p class="def en" style="--d:200">Verifica <em>O QUE</em> o sistema faz: as regras e funções dos requisitos.</p>
+    <ul class="lista">
+      <li data-s="1">Login aceita usuário e senha válidos</li>
+      <li data-s="2">Carrinho soma os itens corretamente</li>
+      <li data-s="3">Média ≥ 6 → “Aprovado”</li>
+      <li data-s="4">Geralmente <b>caixa-preta</b>: entrada → saída esperada</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/funcional.png" alt="" class="img-fallback"><span class="tag">o quê?</span></figure>
+  </section>
+
+  <!-- 15 NAO FUNCIONAL -->
+  <section class="slide tipo" id="naofuncional" data-nome="Não funcional">
+    <header class="cab"><span class="cod">// 1.2.2 · tipos</span><h2 class="tit enx">Teste não funcional</h2></header>
+    <p class="def en" style="--d:200">Verifica <em>COMO</em> o sistema faz: o quão bem ele funciona.</p>
+    <ul class="lista">
+      <li data-s="1">⚡ Desempenho: abre em menos de 2 s</li>
+      <li data-s="2">🔒 Segurança: senha nunca em texto puro</li>
+      <li data-s="3">🙂 Usabilidade: compra em até 3 cliques</li>
+      <li data-s="4">🛟 Confiabilidade: aguenta 1.000 usuários</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/naofuncional.png" alt="" class="img-fallback"><span class="tag">como?</span></figure>
+  </section>
+
+  <!-- 16 ISO 25010 -->
+  <section class="slide" id="iso" data-nome="ISO/IEC 25010">
+    <header class="cab"><span class="cod">// modelo de qualidade</span><h2 class="tit enx">ISO/IEC 25010: o mapa da qualidade</h2></header>
+    <div class="chips">
+      <div class="card canto func pop" style="--d:100"><div class="icw" data-ic="ok"></div><div><h3>Adequação funcional</h3><p>faz o que deve, certo e completo</p></div></div>
+      <div class="card canto pop" style="--d:180"><div class="icw" data-ic="raio"></div><div><h3>Eficiência de desempenho</h3><p>tempo, recursos, capacidade</p></div></div>
+      <div class="card canto pop" style="--d:260"><div class="icw" data-ic="repete"></div><div><h3>Compatibilidade</h3><p>convive e conversa com outros sistemas</p></div></div>
+      <div class="card canto pop" style="--d:340"><div class="icw" data-ic="pessoas"></div><div><h3>Capacidade de interação</h3><p>usabilidade e acessibilidade</p></div></div>
+      <div class="card canto pop" style="--d:420"><div class="icw" data-ic="selo"></div><div><h3>Confiabilidade</h3><p>disponível, tolera e se recupera de falhas</p></div></div>
+      <div class="card canto pop" style="--d:500"><div class="icw" data-ic="olho"></div><div><h3>Segurança da informação</h3><p>confidencialidade, integridade</p></div></div>
+      <div class="card canto pop" style="--d:580"><div class="icw" data-ic="caneta"></div><div><h3>Manutenibilidade</h3><p>fácil de mudar e testar</p></div></div>
+      <div class="card canto pop" style="--d:660"><div class="icw" data-ic="nuvem"></div><div><h3>Flexibilidade</h3><p>adapta, instala, escala</p></div></div>
+      <div class="card canto pop" style="--d:740"><div class="icw" data-ic="alvo"></div><div><h3>Proteção (safety)</h3><p>não causa dano a pessoas</p></div></div>
+    </div>
+    <div class="fonte en" style="--d:900">Contorno teal = funcional · demais = não funcionais · ISO/IEC 25010:2023</div>
+  </section>
+
+  <!-- 17 CLASSIFICA -->
+  <section class="slide" id="classifica" data-nome="Jogo: F ou NF?">
+    <header class="cab"><span class="cod">// jogo rápido</span><h2 class="tit enx">Funcional ou não funcional?</h2></header>
+    <span class="badge-quiz pop">JOGO</span>
+    <div class="zona en" style="--d:200">
+      <div class="req" id="reqTxt">Clique em um botão para começar!</div>
+      <div class="botoes"><button class="f" data-r="F">FUNCIONAL</button><button class="nf" data-r="NF">NÃO FUNCIONAL</button></div>
+      <div class="info"><span id="reqExp">10 requisitos. Turma inteira responde!</span><span class="pts" id="reqPts">0/10</span></div>
+    </div>
+  </section>
+
+  <!-- 18 CUSTO -->
+  <section class="slide" id="custo" data-nome="Teste cedo">
+    <header class="cab"><span class="cod">// princípio 3</span><h2 class="tit enx">Quanto mais tarde, mais caro</h2></header>
+    <div class="barras">
+      <div class="barra" data-h="4"><b>1×</b><span>Requisitos</span></div>
+      <div class="barra" data-h="10"><b>5×</b><span>Projeto</span></div>
+      <div class="barra" data-h="20"><b>10×</b><span>Código</span></div>
+      <div class="barra" data-h="50"><b>20×</b><span>Teste</span></div>
+      <div class="barra" data-h="100"><b>100×</b><span>Produção</span></div>
+    </div>
+    <div class="lado card canto enr" style="--d:400"><div class="icw" data-ic="dinheiro"></div><h3>Regra 1-10-100</h3><p>Ordem de grandeza clássica (Boehm, IBM). Os números exatos variam, mas a tendência é sempre a mesma: <b>bug achado cedo é barato</b>.</p></div>
+  </section>
+
+  <!-- 19 QUIZ FINAL -->
+  <section class="slide" id="quizfinal" data-nome="Quiz final">
+    <header class="cab"><span class="cod">// quiz final</span><h2 class="tit enx">Desafio final</h2></header>
+    <span class="badge-quiz pop">FINAL</span>
+    <div class="quizbox en" style="--d:200" data-quiz='[
+      {"p":"“O sistema deve gerar boleto em PDF.” Que tipo de requisito?","o":["Funcional","Não funcional","Nenhum","De recuperação"],"c":0,"e":"Descreve o que o sistema faz: funcional."},
+      {"p":"“A página deve carregar em até 2 segundos.” Que característica da ISO 25010?","o":["Adequação funcional","Eficiência de desempenho","Manutenibilidade","Compatibilidade"],"c":1,"e":"Tempo de resposta = eficiência de desempenho (não funcional)."},
+      {"p":"Segundo Myers, o objetivo do teste é…","o":["Provar que o software está certo","Encontrar erros","Escrever documentação","Agradar o cliente"],"c":1,"e":"Testar é executar com a intenção de encontrar erros."},
+      {"p":"Por que testar cedo?","o":["Porque é obrigatório por lei","Corrigir custa menos","Para ter mais testes","Para atrasar o projeto"],"c":1,"e":"Defeito encontrado nos requisitos custa uma fração do encontrado em produção."},
+      {"p":"Ariane 5 explodiu porque…","o":["Faltou combustível","Código reaproveitado não foi testado no novo contexto","Hackers invadiram","O piloto errou"],"c":1,"e":"Princípio 6: teste depende do contexto — reuso sem reteste é risco."}
+    ]'></div>
+  </section>
+
+  <!-- 20 DESAFIO -->
+  <section class="slide" id="desafio" data-nome="Mão na massa">
+    <header class="cab"><span class="cod">// prática · 90 min</span><h2 class="tit enx">Mão na massa: detetives de bugs</h2></header>
+    <figure class="foto zoom" style="--d:200; margin:0"><img src="img/detetive.png" alt="" class="img-fallback"><span class="tag">em duplas</span></figure>
+    <ul class="lista">
+      <li data-s="1">Escolha um app/site que você usa todo dia</li>
+      <li data-s="2">Liste <b>5 requisitos funcionais</b> e <b>5 não funcionais</b></li>
+      <li data-s="3">Teste cada um e registre: esperado × obtido</li>
+      <li data-s="4">Achou falha? Descreva os passos para reproduzir</li>
+      <li data-s="5">Apresente o “pior bug” da dupla 🏆</li>
+    </ul>
+  </section>
+
+  <!-- 21 FIM -->
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Testar é</span><br><span class="en destaque" style="--d:200" data-digita="pensar como quem quer quebrar." data-atraso="600"></span></h1>
+    <p class="prox en" style="--d:900">Próxima aula → Níveis de teste: <b>teste unitário</b></p>
+  </section>
+
+</div>
+<script src="deck/deck.js?v=2"></script>
+<script>
+  const ACERTO = new Audio(); // sem som externo
+  function confete(n = 60) {
+    const cores = ["#D7141D", "#0A8A94", "#1a1a1a", "#C26A00"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.className = "confete";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = cores[i % cores.length];
+      c.style.animationDelay = Math.random() * .5 + "s";
+      c.style.animationDuration = 1.2 + Math.random() * 1.2 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }
+  }
+
+  /* Quiz genérico */
+  document.querySelectorAll("[data-quiz]").forEach(box => {
+    const qs = JSON.parse(box.dataset.quiz);
+    let i = 0, pts = 0;
+    function render() {
+      if (i >= qs.length) {
+        box.innerHTML = `<div class="pergunta">Placar: ${pts}/${qs.length} ${pts === qs.length ? "🏆 Perfeito!" : pts >= qs.length / 2 ? "👏 Mandou bem!" : "📚 Bora revisar!"}</div>
+          <div class="nav"><span>Fim do quiz</span><button class="on" data-reini>↺ Refazer</button></div>`;
+        box.querySelector("[data-reini]").onclick = () => { i = 0; pts = 0; render(); };
+        if (pts === qs.length) confete(90);
+        return;
+      }
+      const q = qs[i];
+      box.innerHTML = `<div class="pergunta">${q.p}</div>
+        <div class="ops">${q.o.map((o, k) => `<button data-k="${k}"><b>${"ABCD"[k]}</b>${o}</button>`).join("")}</div>
+        <div class="explica"></div>
+        <div class="nav"><span>Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)</span><button data-prox>Próxima →</button></div>`;
+      const bts = box.querySelectorAll(".ops button");
+      bts.forEach(b => b.onclick = () => {
+        const k = +b.dataset.k;
+        bts.forEach(x => x.disabled = true);
+        bts[q.c].classList.add("certa");
+        if (k === q.c) { pts++; confete(30); } else b.classList.add("errada");
+        const ex = box.querySelector(".explica");
+        ex.innerHTML = (k === q.c ? "✅ <b>Isso!</b> " : "❌ <b>Quase.</b> ") + q.e;
+        ex.classList.add("on");
+        box.querySelector(".nav span").textContent = `Pergunta ${i + 1} de ${qs.length} · ${pts} ponto(s)`;
+        box.querySelector("[data-prox]").classList.add("on");
+      });
+      box.querySelector("[data-prox]").onclick = () => { i++; render(); };
+    }
+    render();
+  });
+
+  /* Votação do gancho */
+  const votos = { sim: 0, nao: 0 };
+  document.querySelectorAll("[data-voto]").forEach(b => b.onclick = () => {
+    votos[b.dataset.voto]++;
+    document.getElementById("placarVoto").textContent =
+      votos.nao >= votos.sim ? `🙅 ${votos.nao} × ${votos.sim} ✋ — Ótimo instinto! Então por que lançamos apps sem testar?`
+                             : `✋ ${votos.sim} × ${votos.nao} 🙅 — Corajosos… veja o próximo slide antes de embarcar.`;
+  });
+
+  /* Caça ao bug */
+  let achados = 0;
+  document.querySelectorAll("#cacabug .ln").forEach(l => l.addEventListener("click", e => {
+    e.stopPropagation();
+    const dica = document.getElementById("dicaBug");
+    if (l.dataset.bug) {
+      if (!l.classList.contains("achou")) { l.classList.add("achou"); achados++; confete(25); }
+      document.getElementById("bugsAchados").textContent = achados;
+      dica.innerHTML = "🐞 " + l.dataset.bug + (achados === 3 ? "<br><b>Todos encontrados! Vocês são testadores.</b>" : "");
+    } else {
+      l.classList.remove("errou"); void l.offsetWidth; l.classList.add("errou");
+      dica.textContent = "Essa linha está ok. Continue procurando!";
+    }
+  }));
+
+  /* Jogo F/NF */
+  const REQS = [
+    ["Usuário pode cadastrar um produto com nome e preço", "F", "Descreve uma função do sistema."],
+    ["O sistema deve suportar 500 usuários simultâneos", "NF", "Capacidade/desempenho."],
+    ["Senhas devem ser armazenadas com hash", "NF", "Segurança da informação."],
+    ["Calcular frete pelo CEP informado", "F", "Regra de negócio = funcional."],
+    ["A tela deve funcionar no Chrome, Firefox e Edge", "NF", "Compatibilidade/portabilidade."],
+    ["Enviar e-mail de confirmação após a compra", "F", "O sistema faz algo: funcional."],
+    ["Voltar a funcionar em até 5 min após uma queda", "NF", "Confiabilidade/recuperação."],
+    ["Emitir relatório de vendas por mês", "F", "Função do sistema."],
+    ["Ser usável por pessoas com leitor de tela", "NF", "Capacidade de interação (acessibilidade)."],
+    ["Busca deve responder em menos de 1 segundo", "NF", "Eficiência de desempenho."]
+  ];
+  let ri = -1, rp = 0;
+  const reqTxt = document.getElementById("reqTxt");
+  function proxReq() {
+    ri++;
+    reqTxt.classList.remove("ok", "nok");
+    if (ri >= REQS.length) {
+      reqTxt.innerHTML = `Fim! ${rp}/10 ${rp >= 9 ? "🏆" : rp >= 6 ? "👏" : "📚"} — clique para jogar de novo`;
+      document.getElementById("reqExp").textContent = "Requisito não funcional = como o sistema se comporta.";
+      if (rp >= 9) confete(90);
+      ri = -2; return;
+    }
+    reqTxt.textContent = "“" + REQS[ri][0] + "”";
+    document.getElementById("reqExp").textContent = `Requisito ${ri + 1} de 10`;
+  }
+  let travado = false;
+  document.querySelectorAll("#classifica .botoes button").forEach(b => b.onclick = () => {
+    if (travado) return;
+    if (ri < 0) { if (ri === -2) rp = 0; ri = -1; document.getElementById("reqPts").textContent = "0/10"; proxReq(); return; }
+    const [, r, why] = REQS[ri];
+    const ok = b.dataset.r === r;
+    if (ok) rp++;
+    reqTxt.classList.add(ok ? "ok" : "nok");
+    document.getElementById("reqExp").textContent = (ok ? "✅ " : "❌ Era " + (r === "F" ? "funcional" : "não funcional") + ". ") + why;
+    document.getElementById("reqPts").textContent = rp + "/10";
+    travado = true;
+    setTimeout(() => { travado = false; proxReq(); }, 1600);
+  });
+
+  /* Barras de custo */
+  Deck.on("custo", {
+    entra(s) { s.querySelectorAll(".barra").forEach((b, k) => setTimeout(() => b.style.height = b.dataset.h + "%", 300 + k * 220)); },
+    sai(s) { s.querySelectorAll(".barra").forEach(b => b.style.height = "0"); }
+  });
+  /* contador com casas decimais (o do motor arredonda) */
+  Deck.on("numeros", { entra(sl) {
+    sl.querySelectorAll("[data-dec]").forEach(el => {
+      const alvo = +el.dataset.dec, casas = (el.dataset.dec.split(".")[1] || "").length, t0 = performance.now() + 300;
+      const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / 1700)), v = alvo * (1 - Math.pow(1 - p, 4));
+        el.textContent = v.toFixed(casas).replace(".", ","); if (p < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  }});
+  Deck.on("fim", { entra() { setTimeout(() => confete(80), 1500); } });
+</script>
+</body>
+</html>
